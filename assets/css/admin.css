@@ -1,0 +1,210 @@
+/**
+ * Admin CSS for NeedZZ Maintenance Codes
+ */
+
+/* Notifications Container */
+.bf-notifications-container {
+    position: fixed;
+    top: 32px;
+    right: 20px;
+    z-index: 999999;
+    max-width: 400px;
+}
+
+/* Notification */
+.bf-notification {
+    background: #fff;
+    border-left: 4px solid #2271b1;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 12px 40px 12px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.bf-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Notification Types */
+.bf-notification-success {
+    border-left-color: #00a32a;
+}
+
+.bf-notification-error {
+    border-left-color: #d63638;
+}
+
+.bf-notification-warning {
+    border-left-color: #dba617;
+}
+
+.bf-notification-info {
+    border-left-color: #2271b1;
+}
+
+/* Notification Icon */
+.bf-notification-icon {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.bf-notification-success .bf-notification-icon {
+    color: #00a32a;
+}
+
+.bf-notification-error .bf-notification-icon {
+    color: #d63638;
+}
+
+.bf-notification-warning .bf-notification-icon {
+    color: #dba617;
+}
+
+.bf-notification-info .bf-notification-icon {
+    color: #2271b1;
+}
+
+/* Notification Message */
+.bf-notification-message {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Close Button */
+.bf-notification-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #787c82;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.bf-notification-close:hover {
+    color: #2c3338;
+}
+
+/* New Code Row Animation */
+.bf-code-new {
+    animation: bf-fade-in 0.5s ease;
+    background-color: #e8f5e9;
+}
+
+@keyframes bf-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Badge Styles */
+.bf-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bf-badge-unused {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.bf-badge-used {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+/* Page layout */
+.bf-preview-wrap { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; padding: 16px; }
+.bf-badge-pro { background: #667eea; color: #fff; }
+.bf-codes-admin, .bf-codes-admin *, .bf-codes-admin *::before, .bf-codes-admin *::after { box-sizing: border-box; }
+/* Header */
+.bf-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+.bf-header::before { content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); animation: bfPulse 15s ease-in-out infinite; }
+@keyframes bfPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.bf-header-content { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.bf-header-title { margin: 0; font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+.bf-header-subtitle { margin: 8px 0 0 0; opacity: 0.9; font-size: 14px; }
+.bf-badge-header { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; backdrop-filter: blur(10px); color: white; }
+.bf-badge-free { background: rgba(249, 115, 22, 0.9); color: white; }
+
+/* Clear Cache Button */
+.bf-btn-cache { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3); height: 40px; }
+.bf-btn-cache:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(245, 158, 11, 0.4); background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+.bf-btn-cache:active { transform: translateY(0); box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3); }
+.bf-btn-cache .dashicons { font-size: 18px; width: 18px; height: 18px; animation: bfRotate 2s linear infinite paused; }
+.bf-btn-cache:hover .dashicons { animation-play-state: running; }
+.bf-codes-admin > .notice { margin: 8px 0 16px; }
+@keyframes bfRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Navigation Tabs */
+.bf-nav-tabs { background: white; border-radius: 8px; padding: 10px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; gap: 8px; flex-wrap: wrap; list-style: none; }
+.bf-nav-item { margin: 0; }
+.bf-nav-link { background: transparent; border: none; padding: 12px 24px; border-radius: 6px; font-size: 15px; font-weight: 600; color: #1e293b; text-decoration: none; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 8px; position: relative; }
+.bf-nav-link:hover { background: #f1f5f9; color: #667eea; text-decoration: none; }
+.bf-nav-link.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3); }
+.bf-nav-link .dashicons { font-size: 18px; width: 18px; height: 18px; }
+.bf-tab-badge { background: rgba(239, 68, 68, 0.1); color: #dc2626; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; margin-left: 4px; }
+.bf-nav-link.active .bf-tab-badge { background: rgba(255,255,255,0.2); color: white; }
+.bf-tab-badge-pro { background: rgba(102, 126, 234, 0.1); color: #667eea; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; margin-left: 4px; }
+.bf-nav-link.active .bf-tab-badge-pro { background: rgba(255,255,255,0.2); color: white; }
+
+/* Cards */
+.bf-card { background: #fff; border: 1px solid #ccd0d4; box-shadow: 0 1px 1px rgba(0,0,0,.04); margin-bottom: 20px; border-radius: 8px; }
+.bf-card-header { padding: 16px 20px; border-bottom: 1px solid #eee; background: #f9f9f9; font-weight: 600; border-radius: 8px 8px 0 0; }
+.bf-card-body { padding: 20px; }
+.bf-badge { display: inline-block; padding: .25rem .5rem; border-radius: .25rem; font-size: .875rem; }
+.bf-badge-success { background: #e7f8ef; color: #137b3b; }
+.bf-badge-danger { background: #fdecea; color: #a61b1b; }
+.bf-pro-badge { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600; vertical-align: middle; }
+.bf-code { font-family: ui-monospace, Menlo, Monaco, monospace; background: #f5f5f5; padding: 2px 6px; border-radius: 3px; }
+.bf-editor-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 14px; }
+.bf-btn-elementor { display:inline-flex !important; align-items:center; gap:6px; background:#93003c !important; border-color:#93003c !important; color:#fff !important; }
+.bf-btn-elementor:hover { background:#7a0032 !important; border-color:#7a0032 !important; color:#fff !important; }
+.bf-btn-elementor .dashicons { width:18px; height:18px; font-size:18px; }
+.bf-codes-admin .wp-editor-wrap { margin-bottom: 8px; }
+.bf-codes-admin .wp-editor-area { font-family: ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 13px; }
+.bf-table { width: 100%; border-collapse: collapse; }
+.bf-table th { background: #f9f9f9; padding: 10px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600; }
+.bf-table td { padding: 10px; border-bottom: 1px solid #eee; }
+.bf-table tr:hover { background: #f9f9f9; }
+.bf-btn { display: inline-block; padding: 6px 12px; background: #2271b1; color: #fff; border: none; border-radius: 3px; cursor: pointer; text-decoration: none; font-size: 13px; }
+.bf-btn:hover { background: #135e96; color: #fff; }
+.bf-btn-danger { background: #d63638; }
+.bf-btn-danger:hover { background: #b32d2e; }
+.bf-btn-success { background: #00a32a; }
+.bf-btn-success:hover { background: #008a20; }
+.bf-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+.bf-stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.bf-stat-value { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
+.bf-stat-label { font-size: 14px; opacity: 0.9; }
+.bf-tab-panel { display: none; }
+.bf-tab-panel.active { display: block; }
